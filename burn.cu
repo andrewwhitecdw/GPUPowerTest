@@ -322,17 +322,6 @@ public:
                 exit(-1);
             }
 
-            cublas_status = cublasLtMatrixLayoutCreate(&Adesc_dn,
-                    cuDataType,
-                    Mm_dn,
-                    Mn_dn,
-                    ld_dn);
-            if (cublas_status != CUBLAS_STATUS_SUCCESS) {
-                cout << "cublasLtMatrixLayoutCreate A failed " 
-                        << cublas_status << endl;
-                exit(-1);
-            }
-
             cublas_status = cublasLtMatrixLayoutSetAttribute(Adesc_up,
                     CUBLASLT_MATRIX_LAYOUT_ORDER,
                     &order,
